@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { ThemeToggle } from "src/components/theme/ThemeToggle";
 
 const NAV_ITEMS = [
   { href: "/timer", label: "Timer", icon: "⏱️" },
@@ -14,7 +15,7 @@ export function AppNav() {
   return (
     <>
       {/* Bottom bar */}
-      <nav className="nav-bottom border-t border-zinc-800 bg-zinc-950">
+      <nav className="nav-bottom border-t border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-950">
         {NAV_ITEMS.map((item) => {
           const isActive = pathname === item.href;
           return (
@@ -23,7 +24,7 @@ export function AppNav() {
               href={item.href}
               className={`
                 flex flex-1 flex-col items-center justify-center gap-0.5 py-2 text-xs transition-colors min-h-[56px]
-                ${isActive ? "text-white" : "text-zinc-500 hover:text-zinc-300"}
+                ${isActive ? "text-black dark:text-white" : "text-zinc-400 hover:text-zinc-600 dark:text-zinc-500 dark:hover:text-zinc-300"}
               `}
             >
               <span className="text-lg">{item.icon}</span>
@@ -31,10 +32,13 @@ export function AppNav() {
             </Link>
           );
         })}
+        <div className="flex items-center justify-center px-1">
+          <ThemeToggle />
+        </div>
       </nav>
 
       {/* Side rail — mobile landscape only */}
-      <nav className="nav-side w-12 flex-col items-center justify-center gap-4 border-r border-zinc-800 bg-zinc-950">
+      <nav className="nav-side w-14 flex-col items-center justify-center gap-4 border-r border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-950">
         {NAV_ITEMS.map((item) => {
           const isActive = pathname === item.href;
           return (
@@ -43,7 +47,7 @@ export function AppNav() {
               href={item.href}
               className={`
                 flex flex-col items-center justify-center gap-0.5 rounded-lg p-2 text-xs transition-colors
-                ${isActive ? "text-white bg-zinc-800" : "text-zinc-500 hover:text-zinc-300"}
+                ${isActive ? "text-black bg-zinc-200 dark:text-white dark:bg-zinc-800" : "text-zinc-400 hover:text-zinc-600 dark:text-zinc-500 dark:hover:text-zinc-300"}
               `}
               title={item.label}
             >
@@ -51,6 +55,7 @@ export function AppNav() {
             </Link>
           );
         })}
+        <ThemeToggle />
       </nav>
     </>
   );

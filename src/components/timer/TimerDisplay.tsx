@@ -18,7 +18,7 @@ export function TimerDisplay() {
         className={`
           font-mono font-bold tabular-nums transition-colors duration-300
           text-[min(45vw,50vh)] leading-none
-          ${isExpired ? "text-amber-400 animate-pulse" : "text-white"}
+          ${isExpired ? "text-amber-400 animate-pulse" : "text-zinc-900 dark:text-white"}
         `}
       >
         {formatTime(timeLeft)}

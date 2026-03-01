@@ -15,7 +15,7 @@ export function TimerPageContent() {
   };
 
   return (
-    <div className="flex h-full flex-col bg-zinc-950 select-none">
+    <div className="flex h-full flex-col bg-zinc-100 dark:bg-zinc-950 select-none">
       <div className="relative z-10">
         <TimerSettings />
       </div>

@@ -39,7 +39,7 @@ export function TimerControls() {
           <button
             type="button"
             onClick={onClickStop(reset)}
-            className="rounded-full bg-zinc-600 px-10 py-4 text-lg font-semibold text-white transition-all active:scale-95 hover:bg-zinc-500 min-h-[56px]"
+            className="rounded-full bg-zinc-300 px-10 py-4 text-lg font-semibold text-zinc-700 transition-all active:scale-95 hover:bg-zinc-200 dark:bg-zinc-600 dark:text-white dark:hover:bg-zinc-500 min-h-[56px]"
           >
             Reset
           </button>
@@ -47,7 +47,7 @@ export function TimerControls() {
       )}
 
       {state === "expired" && (
-        <p className="text-lg text-zinc-400 animate-pulse">
+        <p className="text-lg text-zinc-500 dark:text-zinc-400 animate-pulse">
           Tap anywhere to reset
         </p>
       )}
