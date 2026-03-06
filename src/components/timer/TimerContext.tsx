@@ -1,7 +1,8 @@
 "use client";
 
-import { createContext, useContext, type ReactNode } from "react";
-import { useTimer, type TimerState } from "src/hooks/useTimer";
+import { createContext, type ReactNode, useContext } from "react";
+import { type TimerState, useTimer } from "src/hooks/useTimer";
+import { useSoundSettings } from "./SoundSettingsContext";
 
 interface TimerContextValue {
   timeLeft: number;
@@ -17,7 +18,8 @@ interface TimerContextValue {
 const TimerContext = createContext<TimerContextValue | null>(null);
 
 export function TimerProvider({ children }: { children: ReactNode }) {
-  const timer = useTimer({ defaultDuration: 30 });
+  const { soundPreset } = useSoundSettings();
+  const timer = useTimer({ defaultDuration: 30, soundPreset });
 
   return (
     <TimerContext.Provider value={timer}>{children}</TimerContext.Provider>

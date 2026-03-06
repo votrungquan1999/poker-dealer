@@ -1,11 +1,13 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { playSound, type SoundPreset } from "src/lib/playSound";
 
 export type TimerState = "idle" | "running" | "paused" | "expired";
 
 interface UseTimerOptions {
   defaultDuration: number; // seconds
+  soundPreset: SoundPreset;
 }
 
 interface UseTimerReturn {
@@ -19,12 +21,20 @@ interface UseTimerReturn {
   setDuration: (seconds: number) => void;
 }
 
-export function useTimer({ defaultDuration }: UseTimerOptions): UseTimerReturn {
+export function useTimer({
+  defaultDuration,
+  soundPreset,
+}: UseTimerOptions): UseTimerReturn {
   const [duration, setDurationState] = useState(defaultDuration);
   const [timeLeft, setTimeLeft] = useState(defaultDuration);
   const [state, setState] = useState<TimerState>("idle");
   const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
-  const audioRef = useRef<AudioContext | null>(null);
+  const soundPresetRef = useRef(soundPreset);
+
+  // Keep ref in sync so interval callbacks always use the latest preset
+  useEffect(() => {
+    soundPresetRef.current = soundPreset;
+  }, [soundPreset]);
 
   const clearTimer = useCallback(() => {
     if (intervalRef.current) {
@@ -33,33 +43,8 @@ export function useTimer({ defaultDuration }: UseTimerOptions): UseTimerReturn {
     }
   }, []);
 
-  const playPing = useCallback(() => {
-    try {
-      const ctx = audioRef.current ?? new AudioContext();
-      audioRef.current = ctx;
-
-      // Create a short, clear ping sound
-      const oscillator = ctx.createOscillator();
-      const gainNode = ctx.createGain();
-
-      oscillator.connect(gainNode);
-      gainNode.connect(ctx.destination);
-
-      oscillator.type = "sine";
-      oscillator.frequency.setValueAtTime(880, ctx.currentTime); // A5 note
-      oscillator.frequency.setValueAtTime(1760, ctx.currentTime + 0.1); // A6
-
-      gainNode.gain.setValueAtTime(0.5, ctx.currentTime);
-      gainNode.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.5);
-
-      oscillator.start(ctx.currentTime);
-      oscillator.stop(ctx.currentTime + 0.5);
-    } catch {
-      // Audio not supported — fail silently
-    }
-  }, []);
-
-  const vibrate = useCallback(() => {
+  const onExpire = useCallback(() => {
+    playSound(soundPresetRef.current);
     try {
       if (navigator.vibrate) {
         navigator.vibrate([200, 100, 200]);
@@ -79,14 +64,13 @@ export function useTimer({ defaultDuration }: UseTimerOptions): UseTimerReturn {
         if (prev <= 1) {
           clearTimer();
           setState("expired");
-          playPing();
-          vibrate();
+          onExpire();
           return 0;
         }
         return prev - 1;
       });
     }, 1000);
-  }, [state, clearTimer, playPing, vibrate]);
+  }, [state, clearTimer, onExpire]);
 
   const pause = useCallback(() => {
     if (state !== "running") return;
@@ -110,14 +94,13 @@ export function useTimer({ defaultDuration }: UseTimerOptions): UseTimerReturn {
         if (prev <= 1) {
           clearTimer();
           setState("expired");
-          playPing();
-          vibrate();
+          onExpire();
           return 0;
         }
         return prev - 1;
       });
     }, 1000);
-  }, [clearTimer, duration, playPing, vibrate]);
+  }, [clearTimer, duration, onExpire]);
 
   const setDuration = useCallback(
     (seconds: number) => {
