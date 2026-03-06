@@ -1,13 +1,16 @@
 import { act, fireEvent, render, screen } from "@testing-library/react";
+import { SoundSettingsProvider } from "src/components/timer/SoundSettingsContext";
 import { TimerProvider } from "src/components/timer/TimerContext";
 import { TimerPageContent } from "src/components/timer/TimerPage";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 function renderTimerPage() {
   return render(
-    <TimerProvider>
-      <TimerPageContent />
-    </TimerProvider>,
+    <SoundSettingsProvider>
+      <TimerProvider>
+        <TimerPageContent />
+      </TimerProvider>
+    </SoundSettingsProvider>,
   );
 }
 
