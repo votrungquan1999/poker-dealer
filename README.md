@@ -1,36 +1,69 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Poker Dealer Assistant
+
+A mobile-first web app to assist poker dealers with action timers and pot management.
+
+## Features
+
+- **Action Timer** — Configurable countdown timer with sound alerts and adjustable duration
+- **Pot Calculator** — Track player bets and calculate side pots automatically
+- **Dark / Light Theme** — Toggle between themes; respects system preference
+- **Responsive Navigation** — Bottom bar in portrait, side rail in landscape
+
+## Tech Stack
+
+| Category              | Tool                           |
+| --------------------- | ------------------------------ |
+| Framework             | Next.js 16 (App Router)        |
+| Language              | TypeScript                     |
+| UI Library            | React 19                       |
+| Styling               | Tailwind CSS v4                |
+| Linting / Formatting  | Biome v2                       |
+| Testing               | Vitest + Testing Library       |
+| Compiler              | React Compiler                 |
 
 ## Getting Started
 
-First, run the development server:
-
 ```bash
+# Install dependencies
+npm install
+
+# Start the dev server
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) — the app redirects to `/timer` by default.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Command            | Description                |
+| ------------------ | -------------------------- |
+| `npm run dev`      | Start dev server           |
+| `npm run build`    | Production build           |
+| `npm start`        | Start production server    |
+| `npm run lint`     | Run Biome linter           |
+| `npm run format`   | Format code with Biome     |
+| `npm test`         | Run tests (single run)     |
+| `npm run test:watch` | Run tests in watch mode  |
 
-## Learn More
+## Project Structure
 
-To learn more about Next.js, take a look at the following resources:
+```
+src/
+├── app/
+│   ├── (app)/
+│   │   ├── timer/          # Timer page
+│   │   └── pot/            # Pot calculator page
+│   ├── layout.tsx          # Root layout (theme, fonts)
+│   └── page.tsx            # Redirects to /timer
+├── components/
+│   ├── navigation/         # Bottom bar & side rail
+│   ├── pot/                # Pot calculator components
+│   ├── theme/              # ThemeProvider & ThemeToggle
+│   └── timer/              # Timer components & contexts
+├── hooks/                  # useTimer hook
+└── lib/                    # Pot calculation logic, sound helpers
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## License
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+[MIT](LICENSE)
